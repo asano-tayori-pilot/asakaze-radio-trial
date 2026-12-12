@@ -45,7 +45,7 @@ jobs:
         env:
           ASAKAZE_PASSWORD: ${{ secrets.ASAKAZE_PASSWORD }}
           CONTACT: ${{ secrets.CONTACT }}
-          GATE_APPROVED: ${{ vars.GATE_APPROVED }}
+          GATE_APPROVED: 'false'
           PREF_APPROVED: ${{ vars.PREF_APPROVED }}
           PREF_RSS_URL: ${{ vars.PREF_RSS_URL }}
         run: |
