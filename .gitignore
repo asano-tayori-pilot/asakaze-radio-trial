@@ -1,0 +1,12 @@
+/dist/
+/news.json
+/.clipcache/
+.env*
+.dev.vars*
+*.mp3
+*.wav
+*.m4a
+*.pem
+*.bin
+*.zip
+__pycache__/

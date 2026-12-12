@@ -1,0 +1,4 @@
+pyopenjtalk-plus==0.4.1.post8
+numpy==2.0.2
+scipy==1.13.1
+cryptography==51.0.1
