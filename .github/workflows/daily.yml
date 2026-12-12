@@ -7,10 +7,6 @@ on:
         type: boolean
         default: false
   schedule:
-    # Temporary same-day test, in UTC.
-    - cron: '42,52 5 12 12 *'
-    - cron: '3 6 * * *'
-    - cron: '13 6 * * *'
     # 04:30 JST on Dec 13 and 14, plus 05:35 JST retry.
     - cron: '30 19 12,13 12 *'
     - cron: '35 20 12,13 12 *'
@@ -29,15 +25,8 @@ jobs:
     steps:
       - id: plan
         name: Check the trial dates
-        env:
-          TRIGGER_CRON: ${{ github.event.schedule }}
         run: |
-          day=$(TZ=Asia/Tokyo date +%F)
-          case "$TRIGGER_CRON:$day" in
-            '3 6 * * *:2026-12-12'|'13 6 * * *:2026-12-12') ;;
-            '3 6 * * *:'*|'13 6 * * *:'*) exit 0 ;;
-          esac
-          case "$day" in
+          case "$(TZ=Asia/Tokyo date +%F)" in
             2026-12-12|2026-12-13|2026-12-14) echo "run=true" >> "$GITHUB_OUTPUT" ;;
           esac
       - name: Simulate a failed build
