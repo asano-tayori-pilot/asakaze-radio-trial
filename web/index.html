@@ -1,4 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><title>あさかぜラジオ</title>
+<meta name="claude:search" content="あなたのための朝ラジオ「あさかぜラジオ」V8の会議用ページです。初回に名前・お住まいの地域・興味のあるジャンルを設定すると、その設定に合わせて大分合同新聞と大分県の実際のニュース10本が選ばれ、名前を呼ぶ音声番組がその場で組み立てられます。設定を変えると選ばれるニュースと音声が変わります。画面は朝焼けと再生ボタンだけで、全て無料の合成音です。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#eef3f6;--sf:#fff;--ink:#16213a;--mu:#5a6781;--ac:#f2b632;--tl:#23727f;--bd:#cfdae3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -14,17 +15,18 @@ h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:18px 0 4px}.m{color:var
 input[type=text],input[type=password],select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:1.05rem}
 .chips button{border-radius:20px;padding:8px 14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #big{width:100%;margin-top:18px;background:var(--ac);border-color:var(--ac);color:#16213a;font-weight:700;font-size:1.1rem;padding:14px}
-.nw{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}ul{padding-left:1.2rem}#log{font:12px/1.5 ui-monospace,monospace;max-height:200px;overflow:auto;white-space:pre-wrap}
+button{min-height:44px}.main{background:var(--ac);border-color:var(--ac);color:#16213a;font-weight:700}.nw{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}ul{padding-left:1.2rem}#log{font:12px/1.5 ui-monospace,monospace;max-height:200px;overflow:auto;white-space:pre-wrap}
 </style></head><body><main>
-<div id="vg"><div class="card pad"><h1>あさかぜラジオ</h1><p class="m" style="margin-top:0">社内試験配信です。共通パスワードを入力してください。</p><input type="password" id="pw" autocomplete="current-password" aria-label="共通パスワード"><button id="pwb" style="margin-top:10px">ひらく</button><p class="m" id="pwn"></p></div></div>
+<div id="vg"><div class="card pad"><h1>あさかぜラジオ</h1><p class="m" style="margin-top:0">社内試験配信です。配布資料のパスワードを入力してください。<br>（QRコードから開いた場合は自動で入ります）</p><input type="password" id="pw" autocomplete="current-password" aria-label="共通パスワード"><label class="m" style="display:block;margin-top:6px"><input type="checkbox" id="pws"> パスワードを表示</label><button id="pwb" class="main">ひらく</button> <button id="retry" hidden>もう一度</button><p id="pwn" role="alert" class="m"></p></div></div>
 <div id="v0" hidden><div class="card pad"><h1>あさかぜラジオ</h1><p class="m" style="margin-top:0">あなたの朝に、あなたのための番組を。</p>
-<h2>なんとお呼びしましょうか？</h2><p class="m" style="margin:0 0 6px">番組の中でお呼びする名前です。</p><input type="text" id="nm" maxlength="10" list="nl0" autocomplete="off" placeholder="例：たろう"><datalist id="nl0"></datalist><p class="m" id="nmn"></p>
-<h2>お住まいの地域</h2><select id="rg" aria-label="お住まいの地域"></select>
-<h2>興味のあるニュース</h2><p class="m" style="margin:0 0 6px">好きなジャンルをいくつでも選んでください。</p><div class="chips" id="gn"></div>
-<button id="big">私のラジオを作る</button><p class="m">この設定はこの端末のブラウザにだけ保存されます。外部には送信されません。</p></div></div>
+<h2>① なんとお呼びしましょうか？</h2><p class="m" style="margin:0 0 6px">番組の中でお呼びする名前です。ニックネームで大丈夫です。</p><input type="text" id="nm" maxlength="10" autocomplete="off" placeholder="例：たろう">
+<p class="m" style="margin:8px 0 4px">名前の読み方（ひらがな・必要な場合だけ）</p><input type="text" id="rd" maxlength="10" list="nl0" autocomplete="off" placeholder="例：たろう"><datalist id="nl0"></datalist><p class="m" id="nmn"></p>
+<h2>② お住まいの地域</h2><select id="rg" aria-label="お住まいの地域"></select>
+<h2>③ 興味のあるニュース</h2><p class="m" style="margin:0 0 6px">好きなジャンルをいくつでも選んでください。選ばなくても大丈夫です。</p><div class="chips" id="gn"></div>
+<button id="big">私のラジオを作る</button><button id="skip" style="width:100%;margin-top:8px">設定せずに聴く</button><p class="m">入力した内容は、この端末の中にだけ保存されます。外部には送信されません。本名は不要です。</p></div></div>
 <div id="v1" hidden><div class="card"><div id="sky" aria-hidden="true"></div><div class="pad" style="text-align:center"><div id="fb"></div><p class="m" id="dt"></p><h1 id="gr"></h1>
-<button id="go" aria-label="再生" disabled>▶</button><p class="m" id="stt">番組を準備しています…</p><p><button id="lt" hidden>♡ あとで読む</button></p>
-<details id="tp" hidden style="text-align:left"><summary>今朝のお話</summary><p class="m">気になった話題は、♡で「あとで読む」に残せます。出典も確認できます。</p><div id="nl"></div></details></div></div>
+<button id="go" aria-label="再生" disabled>▶</button><p class="m" id="stt" role="status">番組を準備しています…</p><p><button id="rp" hidden>もう一度</button></p><p><button id="lt" hidden>♡ あとで読む</button></p>
+<details id="tp" hidden style="text-align:left"><summary>今朝のお話</summary><p class="m">気になった話題は、♡で「あとで読む」に残せます。出典も確認できます。</p><div id="nl"></div><p class="m" id="src"></p></details></div></div>
 <p class="m" style="text-align:center"><a href="#settings">設定</a>　<a href="#test">確認用</a></p><audio id="au" preload="auto" playsinline></audio></div>
 <div id="v2" hidden><p><a href="#home">← 聴く画面へ</a></p>
 <div class="card pad"><h2 style="margin-top:0">デモと確認</h2><label><input type="checkbox" id="demo"> 番組日付を今日として扱う（確認用。通常はオフ）</label><br>
@@ -32,15 +34,16 @@ input[type=text],input[type=password],select{width:100%;padding:12px;border:1px 
 <div class="card pad"><h2 style="margin-top:0">いま選ばれているニュース（理由つき）</h2><div id="why"></div></div>
 <div class="card pad"><h2 style="margin-top:0">音声で呼べる名前</h2><p class="m" id="nlist"></p></div></div></main>
 <script>
-let POOL,CLIPS,NAMES,REGS,ED,AREA,WXK,SEED;
+let POOL,CLIPS,NAMES,REGS,ED,AREA,WXK,SEED,SRC=[],OFFLINE=false,PGEN='';
 const GEN=['政治・行政','経済','医療・健康','福祉','教育・子育て','地域','スポーツ','文化・芸術','事件・事故','観光・グルメ'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sleep=t=>new Promise(r=>setTimeout(r,t));
-const KEY='asakaze-v8';try{localStorage.removeItem('asakaze-pw')}catch(e){}let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function safeLink(value){try{const url=new URL(value);if(url.protocol==="https:")return url.href}catch(e){}return "#"}
+const KEY='asakaze-v8';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 if(!S.later)S.later=[];if(S.demo===undefined)S.demo='0';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const log=m=>{$('log').textContent=new Date().toTimeString().slice(0,8)+' '+m+'\n'+$('log').textContent};
 const hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/さん$/,'').trim();
-const callable=n=>NAMES.includes(hira(n));
+const callable=n=>NAMES.includes(hira(n||''));const callKey=s=>s.reading||s.name;
 const jd=s=>`${+s.slice(5,7)}月${+s.slice(8)}日`,today=()=>new Date(Date.now()+9*36e5+(vOff||0)*864e5).toISOString().slice(0,10);let vOff=0;
 const age=p=>(Date.parse(ED)-Date.parse(p.published.slice(0,10)))/864e5;
 // ---- 選択
@@ -54,14 +57,14 @@ return{common,per:per.map(x=>({...x.p,score:x.s,matched:x.s>=3}))}}
 // ---- 音声の組み立て
 const SR=24000,DEC={};
 async function dec(key){if(DEC[key])return DEC[key];const b=atob(CLIPS[key]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
-const buf=await new OfflineAudioContext(1,1,SR).decodeAudioData(a.buffer);return DEC[key]=buf.getChannelData(0)}
+const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const buf=await new Promise((ok,ng)=>new OAC(1,1,SR).decodeAudioData(a.buffer,ok,ng));return DEC[key]=buf.getChannelData(0)}
 function wav(f){const n=f.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
 w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
 for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,f[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
-async function assemble(set,sel){const nm=callable(set.name)?hira(set.name):null,L=[];const A=(key,ch,id)=>L.push({key,ch,id});
+async function assemble(set,sel){const nm=callable(callKey(set))?hira(callKey(set)):null,L=[];const A=(key,ch,id)=>L.push({key,ch,id});
 A(nm?'n:'+nm:'f:greet0',0);A('f:date',0);const wa=AREA[set.region];if(WXK.includes(wa))A('w:'+wa,1);else A('f:weather',0);A('f:common',2);
 sel.common.forEach((p,i)=>{if(i)A('f:lk'+(1+(i-1)%4),2);A('i:'+p.id,2,p.id)});
-const hasMatch=sel.per.some(p=>p.matched);let fl=false;A('r:'+set.region,3);
+const hasMatch=sel.per.some(p=>p.matched);let fl=false;const personalIntro=set.region?'r:'+set.region:'f:persgen';if(CLIPS[personalIntro])A(personalIntro,3);
 sel.per.forEach((p,i)=>{if(!p.matched&&!fl){A('f:filler',3);fl=true}else if(i)A('f:lk'+(1+(i-1)%4),3);A('i:'+p.id,3,p.id)});
 A('f:end1',5);A('f:end2',5);A(nm?'b:'+nm:'f:bye0',5);
 const clips=await Promise.all(L.map(l=>dec(l.key)));
@@ -76,7 +79,7 @@ for(let i=0;i<n;i++)v[i]=v[i]/pk*.9;
 return{blob:wav(v),dur:+D.toFixed(2),segs}}
 // ---- 状態・再生
 let PR=null,blob=null,url=null,retry=0,want=false,lastId=null,lastT=-1,stall=0,okSince=0;const au=$('au');
-const sig=s=>[s.name,s.region,[...s.genres].sort().join()].join('|');
+const sig=s=>[s.name,s.reading||'',s.region,[...s.genres].sort().join(),ED,PGEN].join('|');
 const fresh=()=>S.demo==='1'||ED===today();
 const skip=s=>!fresh()&&(s.ch===0||s.ch===1);
 const lerp=(a,b,p)=>a.map((x,i)=>Math.round(x+(b[i]-x)*p)).join(',');const sky=p=>{$('sky').style.background=`linear-gradient(180deg,rgb(${lerp([22,33,58],[250,200,120],p)}),rgb(${lerp([35,114,127],[255,242,200],p)}))`};
@@ -85,15 +88,16 @@ const firstOk=t=>{const s=PR.segs.find(s=>s.e>t&&!skip(s));return s?Math.max(t,s
 const next=()=>{const t=au.currentTime,s=PR.segs.find(s=>s.id&&s.s>t+.5&&!skip(s))||PR.segs.find(s=>s.ch===5&&s.s>t);if(s)seek(s.s)};
 const prev=()=>{const t=au.currentTime,p=[...PR.segs.filter(s=>s.id&&!skip(s))].reverse().find(s=>s.s<t-3);seek(p?p.s:0)};
 const mkUrl=()=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);au.src=url};
-async function play(){if(!PR)return;want=true;if(S.st.fin||au.currentTime>=PR.dur-1)seek(0);if(au.currentTime<.1&&S.st.pos>1&&!S.st.fin)seek(S.st.pos);if(!fresh())seek(firstOk(au.currentTime));try{await au.play()}catch(e){log('再生開始に失敗：'+e.name);want=false}ui()}
+async function play(){if(!PR)return;want=true;if(S.st.fin||au.currentTime>=PR.dur-1)seek(0);if(au.currentTime<.1&&S.st.pos>1&&!S.st.fin)seek(S.st.pos);seek(firstOk(au.currentTime));try{await au.play()}catch(e){log('再生開始に失敗：'+e.name);want=false;$('stt').textContent='再生を始められませんでした。もう一度 ▶ を押してください。';return}ui()}
 const pause=()=>{want=false;au.pause();persist();ui()};
 const persist=()=>{if(S.st){S.st.pos=au.currentTime||S.st.pos;save()}};
 function ui(){if(!PR)return;const pl=!au.paused&&want,st=S.st;$('go').textContent=pl?'⏸':'▶';$('go').setAttribute('aria-label',pl?'一時停止':'再生');
 $('stt').textContent=pl?'':st.fin?'聴き終えました。いってらっしゃい。':st.pos>1?'続きから聴けます':'押すと、朝が始まります';
 $('lt').hidden=!(pl&&lastId);if(lastId)$('lt').textContent=S.later.includes(lastId)?'♥ 保存しました':'♡ あとで読む';
-$('tp').hidden=!st.fin;$('nl').innerHTML=PR.ids.map(id=>POOL.find(p=>p.id===id)).map(p=>`<div class="nw"><span>${esc(p.title.replace(/【[^】]*】/,''))}<br><span class="m">${esc(p.source)}／公開 ${esc(p.published)}／取得 ${esc(p.fetched.slice(0,10))}／<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">原文</a></span></span><button data-j="${esc(p.id)}" aria-label="あとで読む">${S.later.includes(p.id)?'♥':'♡'}</button></div>`).join('');
+$('tp').hidden=!st.fin;$('nl').innerHTML=PR.ids.map(id=>POOL.find(p=>p.id===id)).map(p=>`<div class="nw"><span>${esc(p.title.replace(/【[^】]*】/,''))}<br><span class="m">${esc(p.source)}／公開 ${esc(p.published)}／取得 ${esc((p.fetched||"").slice(0,10))}／<a href="${esc(safeLink(p.url))}" target="_blank" rel="noopener noreferrer">原文</a></span></span><button data-j="${esc(p.id)}" aria-label="あとで読む">${S.later.includes(p.id)?'♥':'♡'}</button></div>`).join('');
 $('dt').textContent=jd(ED)+'の朝'+(S.demo==='1'?'（デモ表示）':'');$('gr').textContent=`おはようございます、${S.set.name||'あなた'}さん`;
-$('fb').innerHTML=fresh()?(SEED?'<div class="warn">今回は、前日夜に取得した記事で作成した番組です。</div>':''):`<div class="warn"><b>これは${jd(ED)}の朝の番組です（今日は${jd(today())}）。</b><br>あいさつと天気は含みません。</div>`}
+$('fb').innerHTML=(OFFLINE?`<div class="warn">通信できないため、前回取得した番組（${jd(ED)}）を使っています。</div>`:'')+(fresh()?'':`<div class="warn"><b>今日（${jd(today())}）の番組はまだ届いていません。</b><br>これは${jd(ED)}の朝の番組です。あいさつと天気は含みません。</div>`);
+$('src').innerHTML=SRC.length?'出典: '+SRC.map(s=>esc(s.name)+'（'+esc(s.note)+'）').join('／'):''}
 au.addEventListener('timeupdate',()=>{if(!PR)return;const t=au.currentTime,s=cur(t),st=S.st;if(s&&skip(s)){seek(firstOk(s.e));return}sky(t/PR.dur);
 PR.segs.forEach(g=>{if(!g.id)return;if(t>=g.e-.2)st.heard[g.id]=1;else if(t>g.s&&st.heard[g.id]!==1)st.heard[g.id]=.5});if(s&&s.id)lastId=s.id;if(t-okSince>3&&retry){retry=0;log('復帰完了')}
 try{navigator.mediaSession.setPositionState({duration:PR.dur,position:Math.min(t,PR.dur),playbackRate:1})}catch(e){}});
@@ -107,37 +111,47 @@ try{const ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:'今朝
 $('go').onclick=()=>(!au.paused&&want)?pause():play();
 const tog=id=>{const a=S.later,i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();ui()};$('lt').onclick=()=>{if(lastId)tog(lastId)};$('nl').onclick=e=>{const b=e.target.closest('button[data-j]');if(b)tog(b.dataset.j)};
 // ---- 番組づくり
-async function makeProgram(){au.pause();want=false;$('go').disabled=true;$('stt').textContent='あなたの番組を準備しています…';const set=S.set,sel=select(set),r=await assemble(set,sel);
+async function makeProgram0(){au.pause();want=false;$('go').disabled=true;$('stt').textContent='あなたの番組を準備しています…';const set=S.set,sel=select(set),r=await assemble(set,sel);
 blob=r.blob;PR={dur:r.dur,segs:r.segs,ids:[...sel.common.map(p=>p.id),...sel.per.map(p=>p.id)],sel};
-if(!S.st||S.st.sig!==sig(set)||S.st.edition!==ED)S.st={sig:sig(set),edition:ED,pos:0,heard:{},fin:false};save();mkUrl();au.addEventListener('loadedmetadata',()=>{if(S.st.pos>1)au.currentTime=S.st.pos},{once:true});sky(S.st.pos/PR.dur||0);lastId=null;$('go').disabled=false;ui();why()}
-function why(){if(!PR)return;$('why').innerHTML='<b>共通ニュース</b><ul>'+PR.sel.common.map(p=>`<li>${esc(p.short)}（重要度${p.importance}）</li>`).join('')+'</ul><b>あなたのニュース（地域：'+esc(S.set.region)+'／ジャンル：'+esc(S.set.genres.join('・')||'指定なし')+'）</b><ul>'+PR.sel.per.map(p=>`<li>${esc(p.short)}${p.region?'（'+p.region+'）':''}：${p.matched?'設定に一致':'補完（設定に合う記事が不足）'}</li>`).join('')+'</ul><p class="m">音声の長さ：'+Math.round(PR.dur)+'秒／名前の呼びかけ：'+(callable(S.set.name)?'あり':'なし（登録外の名前のため「あなた」）')+'</p>'}
+if(!S.st||S.st.sig!==sig(set))S.st={sig:sig(set),pos:0,heard:{},fin:false};save();mkUrl();au.addEventListener('loadedmetadata',()=>{if(S.st.pos>1)au.currentTime=S.st.pos},{once:true});sky(S.st.pos/PR.dur||0);lastId=null;$('go').disabled=false;ui();why()}
+async function makeProgram(){$('rp').hidden=true;try{await makeProgram0()}catch(e){log(String(e));$('go').disabled=true;$('stt').textContent='番組を準備できませんでした。もう一度お試しください。';$('rp').hidden=false}}
+$('rp').onclick=makeProgram;
+function why(){if(!PR)return;$('why').innerHTML='<b>共通ニュース</b><ul>'+PR.sel.common.map(p=>`<li>${esc(p.short)}（重要度${p.importance}）</li>`).join('')+'</ul><b>あなたのニュース（地域：'+esc(S.set.region||'指定なし')+'／ジャンル：'+esc(S.set.genres.join('・')||'指定なし')+'）</b><ul>'+PR.sel.per.map(p=>`<li>${esc(p.short)}${p.region?'（'+p.region+'）':''}：${p.matched?'設定に一致':'補完（設定に合う記事が不足）'}</li>`).join('')+'</ul><p class="m">音声の長さ：'+Math.round(PR.dur)+'秒／名前の呼びかけ：'+(callable(callKey(S.set))?'あり':'なし（音声で呼べない名前のため「あなた」）')+'</p>'}
 // ---- 設定画面
 function initUI(){REGS.forEach(r=>$('rg').add(new Option(r,r)));NAMES.forEach(n=>$('nl0').appendChild(new Option(n)));$('nlist').textContent=NAMES.join('、')}
 GEN.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.setAttribute('aria-pressed','false');b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');$('gn').appendChild(b)});
-$('nm').oninput=()=>{const v=$('nm').value.trim();$('nmn').textContent=v&&!callable(v)?'この試作では、音声で呼べる名前に限りがあります（一覧は「確認用」にあります）。呼べない名前は「あなた」とお呼びします。':''};
-function fill(){const s=S.set||{name:'',region:'大分市',genres:[]};$('nm').value=s.name;$('rg').value=s.region;[...$('gn').children].forEach(b=>b.setAttribute('aria-pressed',s.genres.includes(b.textContent)));$('nm').oninput()}
-$('big').onclick=async()=>{const name=$('nm').value.trim(),genres=[...$('gn').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
-S.set={name:name||'',region:$('rg').value,genres};save();location.hash='home';route();await makeProgram()};
+$('nm').oninput=$('rd').oninput=()=>{const k=$('rd').value.trim()||$('nm').value.trim();$('nmn').textContent=k&&!callable(k)?'この試作では、音声で呼べる名前に限りがあります。呼べない場合は「あなた」とお呼びします（画面には入力した名前が出ます）。ひらがなの読み方を入れると呼べることがあります。':''};
+function fill(){const s=S.set||{name:'',reading:'',region:'大分市',genres:[]};$('nm').value=s.name||'';$('rd').value=s.reading||'';$('rg').value=s.region||'大分市';[...$('gn').children].forEach(b=>b.setAttribute('aria-pressed',(s.genres||[]).includes(b.textContent)));$('nm').oninput()}
+$('big').onclick=()=>{const genres=[...$('gn').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);S.set={name:$('nm').value.trim(),reading:$('rd').value.trim(),region:$('rg').value,genres};save();location.hash='home';route();makeProgram()};
+$('skip').onclick=()=>{S.set={name:'',reading:'',region:'',genres:[],skipped:true};save();location.hash='home';route();makeProgram()};
 $('demo').checked=S.demo==='1';$('demo').onchange=e=>{S.demo=e.target.checked?'1':'0';save();ui()};
 $('t1').onclick=()=>{if(!want){log('先に再生してください');return}log('途切れを模擬');URL.revokeObjectURL(url);au.removeAttribute('src');au.load();recover('模擬')};
 $('t4').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('asakaze-pw')}catch(e){}location.hash='';location.reload()};
 function route(){if(!POOL)return;const h=location.hash.slice(1);const v=!S.set||h==='settings'?'v0':h==='test'?'v2':'v1';['v0','v1','v2'].forEach(x=>$(x).hidden=x!==v);if(v==='v0')fill()}
 addEventListener('hashchange',async()=>{const was=location.hash.slice(1);route()});
-async function encryptedPayload(){
- const offline=document.getElementById('offline-payload');
- if(offline)return JSON.parse(offline.textContent);
- const r=await fetch('payload.bin?'+Date.now(),{cache:'no-store',credentials:'omit'});
- if(!r.ok)throw new Error('番組を取得できません');
- return r.json();
+function idb(){return new Promise((ok,ng)=>{const r=indexedDB.open('asakaze',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})}
+async function kvGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
+async function loadPayload(){let txt=null,kind='net';try{const r=await fetch('payload.bin?'+Date.now(),{cache:'no-store'});if(r.ok)txt=await r.text();else kind=r.status===404?'404':'server'}catch(e){kind='net'}
+if(txt)return{txt,off:false};const c=await kvGet('payload');if(c)return{txt:c,off:true};const x=new Error(kind);x.kind=kind;throw x}
+async function unlock(pw){const{txt,off}=await loadPayload();const j=JSON.parse(txt),b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(j.iv)},key,b(j.ct))}catch(e){const x=new Error('pw');x.kind='bad';throw x}
+const d=JSON.parse(new TextDecoder().decode(pt));POOL=d.meta.pool;CLIPS=d.clips;NAMES=d.meta.names;REGS=d.meta.regs;ED=d.meta.date;AREA=d.meta.area;WXK=d.meta.weather;SEED=d.meta.seed;SRC=d.meta.sources||[];PGEN=d.meta.generated;OFFLINE=off;if(!off)kvSet('payload',txt)}
+const MSG={bad:'パスワードが違います。QRコードを読み取り直すか、配布資料のパスワードをもう一度入力してください。',net:'通信できませんでした。電波のよい場所で「もう一度」を押してください。','404':'番組がまだ公開されていません。しばらくしてから「もう一度」を押してください。',server:'一時的に読み込めません。少し待ってから「もう一度」を押してください。'};
+let curPw='';
+try{localStorage.removeItem('asakaze-pw')}catch(e){}
+async function open_(pw){
+ curPw=pw;$('pwn').textContent='ひらいています…';$('retry').hidden=true;
+ try{await unlock(pw);curPw='';$('pw').value='';$('vg').hidden=true;initUI();route();if(S.set)makeProgram()}
+ catch(e){$('vg').hidden=false;$('pwn').textContent=MSG[e.kind]||'読み込めませんでした。「もう一度」を押してください。';$('retry').hidden=e.kind==='bad';if(e.kind==='bad')curPw=''}
 }
-async function unlock(pw){const j=await encryptedPayload(),b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(j.iv)},key,b(j.ct))}catch(e){const x=new Error('pw');x.bad=1;throw x}
-const d=JSON.parse(new TextDecoder().decode(pt));POOL=d.meta.pool;CLIPS=d.clips;NAMES=d.meta.names;REGS=d.meta.regs;ED=d.meta.date;AREA=d.meta.area;WXK=d.meta.weather;SEED=d.meta.seed}
-async function open_(pw){$('pwn').textContent='ひらいています…';try{await unlock(pw);$('pw').value='';$('vg').hidden=true;initUI();route();if(S.set)makeProgram().catch(e=>{$('stt').textContent='番組を準備できませんでした';log(String(e))})}catch(e){$('pwn').textContent=e.bad?'パスワードが違います':'番組を読み込めませんでした：'+e.message;$('vg').hidden=false}}
 $('pwb').onclick=()=>open_($('pw').value.trim());$('pw').onkeydown=e=>{if(e.key==='Enter')open_($('pw').value.trim())};
+$('pws').onchange=e=>{$('pw').type=e.target.checked?'text':'password'};
+$('retry').onclick=()=>open_($('pw').value.trim()||curPw);
 if(location.hash.startsWith('#pw=')){
  const qrPassword=new URLSearchParams(location.hash.slice(1)).get('pw');
  history.replaceState(null,'',location.pathname+location.search);
  if(qrPassword)open_(qrPassword);
 }
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

@@ -44,18 +44,23 @@ jobs:
         if: steps.plan.outputs.run == 'true'
         env:
           ASAKAZE_PASSWORD: ${{ secrets.ASAKAZE_PASSWORD }}
+          CONTACT: ${{ secrets.CONTACT }}
+          GATE_APPROVED: ${{ vars.GATE_APPROVED }}
+          PREF_APPROVED: ${{ vars.PREF_APPROVED }}
+          PREF_RSS_URL: ${{ vars.PREF_RSS_URL }}
         run: |
           set -eu
           test -n "$ASAKAZE_PASSWORD"
           if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
           python -m pip install -r requirements.txt
+          PREF_APPROVED=false GATE_APPROVED=false python tests/test_collect.py
           python scripts/collect.py
           python scripts/build_site.py
-          python scripts/verify_edition.py
+          ASAKAZE_OUTPUT=docs python scripts/verify_edition.py
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: steps.plan.outputs.run == 'true'
         with:
-          path: dist
+          path: docs
           retention-days: 1
     outputs:
       ready: ${{ steps.plan.outputs.run }}

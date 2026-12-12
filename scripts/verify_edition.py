@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 root = Path(os.environ.get("ASAKAZE_OUTPUT", "dist"))
 payload = root / "payload.bin"
-if {path.name for path in root.iterdir()} != {"index.html", "payload.bin", "robots.txt", ".nojekyll"}:
+if {path.name for path in root.iterdir()} != {"index.html", "sw.js", "payload.bin", "robots.txt", ".nojekyll"}:
     raise SystemExit("Unexpected files in publication directory")
 if not 0 < payload.stat().st_size < 25 * 1024 * 1024:
     raise SystemExit("Publication payload rejected by size limits")

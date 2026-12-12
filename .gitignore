@@ -10,3 +10,6 @@
 *.bin
 *.zip
 __pycache__/
+/docs/
+/backup-audio/
+qr-*.png
