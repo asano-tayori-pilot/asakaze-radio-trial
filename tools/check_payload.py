@@ -6,6 +6,7 @@ import datetime
 import hashlib
 import json
 import os
+import time
 import urllib.request
 from urllib.parse import urljoin, urlsplit
 
@@ -19,8 +20,9 @@ url = urlsplit(args.url)
 if url.scheme != "https" or url.username or url.password or url.fragment or url.query:
     parser.error("Supply the HTTPS player URL only")
 password = os.environ["ASAKAZE_PASSWORD"]
-with urllib.request.urlopen(urljoin(args.url.rstrip("/") + "/", "payload.bin"),
-                            timeout=20) as response:
+request = urllib.request.Request(urljoin(args.url.rstrip("/") + "/", f"payload.bin?check={time.time_ns()}"),
+                                 headers={"Cache-Control": "no-cache"})
+with urllib.request.urlopen(request, timeout=20) as response:
     raw = response.read(25 * 1024 * 1024 + 1)
 if len(raw) > 25 * 1024 * 1024 or "大分".encode() in raw or password.encode() in raw:
     raise SystemExit("Unexpected plaintext or payload size")
